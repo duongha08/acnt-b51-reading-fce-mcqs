@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCE Reading Part 5 Practice - FCE 2 & FCE 3</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f4f6f9;
+            color: #333;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .panel {
+            padding: 25px;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        #left-panel {
+            width: 50%;
+            background-color: #ffffff;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            user-select: text;
+        }
+
+        #right-panel {
+            width: 50%;
+            background-color: #f8fafc;
+            border-left: 1px solid #cbd5e1;
+        }
+
+        .resizer {
+            width: 10px;
+            background: #e2e8f0;
+            cursor: col-resize;
+            z-index: 5;
+            transition: background 0.2s;
+        }
+
+        .resizer:hover, .resizer:active {
+            background: #94a3b8;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 6px;
+        }
+
+        .reading-part-content {
+            margin-bottom: 45px;
+        }
+
+        .reading-part-content h3 {
+            color: #0f172a;
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+        }
+
+        .reading-part-content p {
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        .underline-ref {
+            text-decoration: underline;
+            font-weight: 600;
+            color: #1d4ed8;
+        }
+
+        .question-block {
+            background: white;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+        }
+
+        .option-item input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .hl-yellow {
+            background-color: #fef08a;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .hl-yellow:hover {
+            background-color: #fde047;
+            text-decoration: line-through;
+        }
+
+        .tooltip-info {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            color: #1d4ed8;
+            padding: 10px 12px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-radius: 4px;
+        }
+
+        .summary-box {
+            background: #fffbeb;
+            border: 2px dashed #f59e0b;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 22px;
+            margin-bottom: 40px;
+        }
+
+        .summary-title {
+            font-weight: bold;
+            color: #b45309;
+            margin-bottom: 10px;
+        }
+
+        .result-string {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            word-break: break-all;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+            transition: background 0.2s;
+        }
+
+        .btn-update {
+            background-color: #475569;
+            color: white;
+        }
+
+        .btn-update:hover {
+            background-color: #334155;
+        }
+
+        .btn-copy {
+            background-color: #16a34a;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background-color: #15803d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        FCE Reading Part 5 Practice — FCE 2 &amp; FCE 3
+    </header>
+
+    <div class="container">
+        <!-- BÊN TRÁI: BÀI ĐỌC -->
+        <div id="left-panel" class="panel">
+            <div class="tooltip-info">
+                <b>Mẹo làm bài:</b> Bôi đen để <b>Highlight</b> màu vàng. Bấm vào đoạn đã tô để <b>Xóa Highlight</b>. Kéo thanh ở giữa để điều chỉnh độ rộng.
+            </div>
+
+            <div id="reading-content">
+                <!-- FCE 2 - PART 5 -->
+                <div class="reading-part-content">
+                    <div class="section-title">1. FCE 2 - Part 5</div>
+                    <p>A whole year had gone by since Tyler and I’d hung out together and I'd grown used to people reporting bad things about him. Mostly I just sighed. I’d accepted the fact that he was no longer the lad I once knew. He’d chosen the wrong kind of people to hang around with and had got into trouble. I knew these things only too well. Still, the news that he was in hospital shook me all the same. It was Beth’s brother who told me.</p>
+                    <p>‘Wait for me outside Whitechapel station, Ashe,’ Beth had said. She was late and I kept looking at my mobile to check the time.</p>
+                    <p>The odd thing was that I’d been thinking about Tyler since the previous afternoon. I'd seen him while walking home from college. He’d got out of a car about ten metres in front of me. It had taken me only a second to recognise who it was and I’d darted into the doorway of a closed shop to avoid coming face to face with him. When eventually I’d peeked out, he was standing on the pavement speaking on the phone. He had a long coat on over jeans and boots. His hair was cropped and his face was pale. He wasn’t wearing his glasses and his free hand was cutting the air as if he was making points while talking. He was looking round but his attention was on the call. Suddenly, he brought <span class="underline-ref">it</span> to an abrupt end and slipped the mobile into a pocket. He walked a couple of steps and then, to my dismay, he spotted me. He smiled and headed in my direction. I kept my face towards the glass window and studied one of the posters that had been stuck there. ‘Ashe!’ he’d called.</p>
+                    <p>‘Oh, hi!’</p>
+                    <p>‘What are you up to?’ he said, glancing at the poster on the shop window. I stumbled out some words about looking for a gig to go to. I’d no idea what my hair looked like or if I’d got a spot on my chin or if he’d noticed me earlier watching him from the shop doorway. ‘Fancy a coffee?’ he said.</p>
+                    <p>‘I’ve got to be somewhere,’ I said, stepping out of the shop doorway and making off.</p>
+                    <p>‘See you, Ashe,’ he’d called after me.</p>
+                    <p>After about twenty metres, I looked round and saw that he was in exactly the same position, staring at me. He raised his hand in a tiny wave and I turned and went on. I didn’t look back again.</p>
+                    <p>I’d thought about him on and off during the previous evening. Now, while waiting for Beth, I thought about him again. I wondered what he was doing. I pictured the funny brown glasses he’d worn to read with and wondered if he still read books by George Orwell. Perhaps I should have gone for that coffee, I might not get another chance to find out what he was really up to these days.</p>
+                    <p>Beth was very late. A couple of cars started hooting and there were some raised voices from a group of pedestrians who were ignoring the red man and crossing the road. I looked through the shoppers to see if I could see Beth’s cheery face but there was no sign. I took my mobile out of my pocket again and stared at the screen, but again <span class="underline-ref">drew a blank</span>. I wondered what to do. I was stamping my feet with the cold. Something must have happened. Beth wouldn’t just leave me standing in the freezing cold for no reason. Tyler came into my mind again. That’s when I saw her brother walking towards me.</p>
+                </div>
+
+                <!-- FCE 3 - PART 5 -->
+                <div class="reading-part-content">
+                    <div class="section-title">2. FCE 3 - Part 5</div>
+                    <h3>Moving house</h3>
+                    <p>A few days later, Lyn’s mother told her to spend her evening sorting out and packing her belongings. ‘I’ll see to your clothes,’ she said. ‘I want you to do your books and paints and things. I’ve put some cardboard boxes in your room.’</p>
+                    <p>‘You should’ve asked me,’ said Lyn, following her into the bedroom and seeing the assorted boxes. ‘I would’ve got some. There’s lots outside the supermarket near school.’</p>
+                    <p>‘These came from the local shop. Oh it’s all right, I’ve shaken out all the dirt,’ she said as Lyn tipped up the nearest one, checking that it was empty.</p>
+                    <p>‘OK. <span class="underline-ref">I’ll do it</span>,’ said Lyn. ‘We’re ready to move then, are we?’</p>
+                    <p>‘Yes, the day after tomorrow. You’re going to miss the end of school term, but you won’t mind that, will you?’</p>
+                    <p>‘You mean Friday’s my last day at school?’ Lyn pushed the boxes aside with her foot to clear a path to her bed so that she could sit down. ‘You could’ve told me,’ she said. ‘I have got people to say goodbye to, you know.’</p>
+                    <p>‘I am telling you,’ said her mother reasonably. ‘It doesn’t take two days to say goodbye, does it? You’ll only get upset.’</p>
+                    <p>‘Why are we doing my things first?’ Lyn asked. ‘I haven’t got much. There’s all the other stuff in the house — shouldn’t we start on that first?’</p>
+                    <p>‘Don’t worry about that. Mrs Wilson’s coming to help me tomorrow.’</p>
+                    <p>Lyn remembered what Mandy Wilson had said all those days ago. ‘My mum’s coming round to help you pack.’ She felt angry with herself for not having said something straightaway — it was probably too late now. But worth a try. ‘I can help you,’ she said. ‘We can do it together.’</p>
+                    <p>‘You’ll be at school - you want to say goodbye.’</p>
+                    <p>‘I’ll go in at lunchtime for that. Mum, we can do it together. I don’t want that Mrs Wilson touching our things.’</p>
+                    <p>Mandy Wilson’s mother - picking things over - telling Mandy what they’d found — Mandy at school announcing importantly, ‘My mother says they’ve got cheap plates and half of them are cracked and none of their towels match.’ The image was intolerable.</p>
+                    <p>Lyn’s mother moved over to sit beside her on the bed. She was wearing her harassed expression. She was clearly feeling the pressure too, but managed to keep her patience. ‘Nothing’s ever straightforward with you, is it?’ she said. ‘It’s been agreed for a long time and it’s extremely kind of her to help. Everything’s got to be wrapped up carefully so it doesn’t get broken, then put in storage boxes in the right order - I don’t doubt you’d do your best, but there’s not room for anyone else - and she offered first.’</p>
+                    <p>Lyn said no more and got on with the job she’d agreed to do. Her bedroom looked odd when she’d finished, but not as odd as the rest of the house when she got home from school next day. It was so sad. There were no curtains at the windows and no ornaments on the shelves, and in the middle of the room stood four large wooden boxes, full of objects wrapped in newspaper. But what really struck Lyn most were the rectangles of lighter-coloured paint on the wall where pictures had once hung. It was as if they had been atomised by a ray gun. Moving into the kitchen, she saw empty cupboards, their doors wide open. Somebody had done a thorough job.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- THANH KÉO CO GIÃN -->
+        <div class="resizer" id="dragMe"></div>
+
+        <!-- BÊN PHẢI: CÂU HỎI VÀ TỔNG HỢP TỪNG PHẦN -->
+        <div id="right-panel" class="panel">
+            <form id="quiz-form">
+                <!-- PHẦN 1: FCE 2 - PART 5 -->
+                <div class="section-title">Part 1: FCE 2 - Part 5 (Questions 31-36)</div>
+
+                <div class="question-block">
+                    <div class="question-title">31. In the first paragraph, Ashe is surprised to discover that Tyler</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p1_q31" value="A"> A. has got into trouble again.</label>
+                        <label class="option-item"><input type="radio" name="p1_q31" value="B"> B. has made unsuitable friends.</label>
+                        <label class="option-item"><input type="radio" name="p1_q31" value="C"> C. has been admitted to hospital.</label>
+                        <label class="option-item"><input type="radio" name="p1_q31" value="D"> D. has been the subject of rumours.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">32. How did Ashe feel when she’d first seen Tyler the previous day?</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p1_q32" value="A"> A. unsure if it was him</label>
+                        <label class="option-item"><input type="radio" name="p1_q32" value="B"> B. surprised that he was driving</label>
+                        <label class="option-item"><input type="radio" name="p1_q32" value="C"> C. keen that he shouldn’t see her</label>
+                        <label class="option-item"><input type="radio" name="p1_q32" value="D"> D. upset that he didn’t recognise her</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">33. The word ‘it’ (Paragraph Four, underlined) refers to</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p1_q33" value="A"> A. a movement.</label>
+                        <label class="option-item"><input type="radio" name="p1_q33" value="B"> B. a conversation.</label>
+                        <label class="option-item"><input type="radio" name="p1_q33" value="C"> C. a way of looking.</label>
+                        <label class="option-item"><input type="radio" name="p1_q33" value="D"> D. a piece of equipment.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">34. When Tyler finally noticed her, Ashe felt</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p1_q34" value="A"> A. relieved that he was smiling.</label>
+                        <label class="option-item"><input type="radio" name="p1_q34" value="B"> B. sure he’d been waiting for her.</label>
+                        <label class="option-item"><input type="radio" name="p1_q34" value="C"> C. offended by something he said.</label>
+                        <label class="option-item"><input type="radio" name="p1_q34" value="D"> D. concerned about her appearance.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">35. After meeting Tyler the previous day, Ashe had felt</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p1_q35" value="A"> A. sorry that she’d been rude.</label>
+                        <label class="option-item"><input type="radio" name="p1_q35" value="B"> B. curious about his current life.</label>
+                        <label class="option-item"><input type="radio" name="p1_q35" value="C"> C. guilty about refusing his invitation.</label>
+                        <label class="option-item"><input type="radio" name="p1_q35" value="D"> D. convinced that she would see him again.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">36. The phrase ‘drew a blank’ (last paragraph, underlined) suggests that</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p1_q36" value="A"> A. Beth had left no message.</label>
+                        <label class="option-item"><input type="radio" name="p1_q36" value="B"> B. Ashe’s mobile wasn’t working.</label>
+                        <label class="option-item"><input type="radio" name="p1_q36" value="C"> C. Ashe had decided to wait no longer.</label>
+                        <label class="option-item"><input type="radio" name="p1_q36" value="D"> D. Beth was just being typically unreliable.</label>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-title">📝 Tổng hợp đáp án FCE 2 - Part 5:</div>
+                    <div class="result-string" id="result-p1">Chưa chọn đáp án...</div>
+                    <div class="action-btns">
+                        <button type="button" class="btn btn-update" onclick="generateSummary('p1', 'FCE 2 - Part 5', 'result-p1')">Cập nhật</button>
+                        <button type="button" class="btn btn-copy" onclick="copyResults('result-p1')">Copy FCE 2</button>
+                    </div>
+                </div>
+
+                <!-- PHẦN 2: FCE 3 - PART 5 -->
+                <div class="section-title">Part 2: FCE 3 - Part 5 (Questions 31-36)</div>
+
+                <div class="question-block">
+                    <div class="question-title">31. When Lyn is asked to pack her belongings, she</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p2_q31" value="A"> A. objects to putting her clothes in boxes.</label>
+                        <label class="option-item"><input type="radio" name="p2_q31" value="B"> B. is worried whether the boxes are clean.</label>
+                        <label class="option-item"><input type="radio" name="p2_q31" value="C"> C. thinks that boxes are unsuitable for the job.</label>
+                        <label class="option-item"><input type="radio" name="p2_q31" value="D"> D. is annoyed that she forgot to get better boxes.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">32. When Lyn says ‘I’ll do it’ (Paragraph Four, underlined), she is talking about</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p2_q32" value="A"> A. filling something.</label>
+                        <label class="option-item"><input type="radio" name="p2_q32" value="B"> B. checking something.</label>
+                        <label class="option-item"><input type="radio" name="p2_q32" value="C"> C. collecting something.</label>
+                        <label class="option-item"><input type="radio" name="p2_q32" value="D"> D. replacing something.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">33. How does Lyn react to the news that the family is moving soon?</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p2_q33" value="A"> A. She’s sad to learn that she’s leaving her old home.</label>
+                        <label class="option-item"><input type="radio" name="p2_q33" value="B"> B. She wonders how her friends will take the news.</label>
+                        <label class="option-item"><input type="radio" name="p2_q33" value="C"> C. She’s worried about missing her schoolwork.</label>
+                        <label class="option-item"><input type="radio" name="p2_q33" value="D"> D. She wishes she’d been told earlier.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">34. Why does Lyn offer to do more of the packing?</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p2_q34" value="A"> A. She feels her mother needs her support.</label>
+                        <label class="option-item"><input type="radio" name="p2_q34" value="B"> B. She regrets having refused to do it before.</label>
+                        <label class="option-item"><input type="radio" name="p2_q34" value="C"> C. She distrusts the person who is coming to help.</label>
+                        <label class="option-item"><input type="radio" name="p2_q34" value="D"> D. She’s concerned that some things will get damaged.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">35. What reason does Lyn’s mother give for not accepting Lyn’s offer of help?</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p2_q35" value="A"> A. Other people have already said they will do it.</label>
+                        <label class="option-item"><input type="radio" name="p2_q35" value="B"> B. The job will take more than two people.</label>
+                        <label class="option-item"><input type="radio" name="p2_q35" value="C"> C. Lyn would not be capable of doing it.</label>
+                        <label class="option-item"><input type="radio" name="p2_q35" value="D"> D. Lyn would not enjoy doing it.</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-title">36. What made the greatest impression on Lyn when she came home the next day?</div>
+                    <div class="options-list">
+                        <label class="option-item"><input type="radio" name="p2_q36" value="A"> A. how sad her bedroom looked</label>
+                        <label class="option-item"><input type="radio" name="p2_q36" value="B"> B. the empty spaces where things had once been</label>
+                        <label class="option-item"><input type="radio" name="p2_q36" value="C"> C. how the things from the house had been packed</label>
+                        <label class="option-item"><input type="radio" name="p2_q36" value="D"> D. the fact that the kitchen had been completely cleared</label>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-title">📝 Tổng hợp đáp án FCE 3 - Part 5:</div>
+                    <div class="result-string" id="result-p2">Chưa chọn đáp án...</div>
+                    <div class="action-btns">
+                        <button type="button" class="btn btn-update" onclick="generateSummary('p2', 'FCE 3 - Part 5', 'result-p2')">Cập nhật</button>
+                        <button type="button" class="btn btn-copy" onclick="copyResults('result-p2')">Copy FCE 3</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 1. Chia đôi màn hình co giãn
+        const resizer = document.getElementById('dragMe');
+        const leftSide = document.getElementById('left-panel');
+        const rightSide = document.getElementById('right-panel');
+
+        let x = 0;
+        let leftWidth = 0;
+
+        const mouseDownHandler = function (e) {
+            x = e.clientX;
+            leftWidth = leftSide.getBoundingClientRect().width;
+            document.addEventListener('mousemove', mouseMoveHandler);
+            document.addEventListener('mouseup', mouseUpHandler);
+        };
+
+        const mouseMoveHandler = function (e) {
+            const dx = e.clientX - x;
+            const containerWidth = resizer.parentNode.getBoundingClientRect().width;
+            const newLeftWidth = ((leftWidth + dx) / containerWidth) * 100;
+            if (newLeftWidth > 15 && newLeftWidth < 85) {
+                leftSide.style.width = `${newLeftWidth}%`;
+                rightSide.style.width = `${100 - newLeftWidth}%`;
+            }
+        };
+
+        const mouseUpHandler = function () {
+            document.removeEventListener('mousemove', mouseMoveHandler);
+            document.removeEventListener('mouseup', mouseUpHandler);
+        };
+
+        resizer.addEventListener('mousedown', mouseDownHandler);
+
+        // 2. Highlight & xóa highlight
+        const readingContent = document.getElementById('reading-content');
+
+        readingContent.addEventListener('mouseup', function () {
+            const selection = window.getSelection();
+            if (!selection.isCollapsed && selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                if (readingContent.contains(range.commonAncestorContainer)) {
+                    const span = document.createElement('span');
+                    span.className = 'hl-yellow';
+                    span.title = 'Bấm để xóa highlight';
+                    try {
+                        range.surroundContents(span);
+                    } catch (e) {}
+                }
+                selection.removeAllRanges();
+            }
+        });
+
+        readingContent.addEventListener('click', function (e) {
+            if (e.target.classList.contains('hl-yellow')) {
+                const span = e.target;
+                const textNode = document.createTextNode(span.textContent);
+                span.parentNode.replaceChild(textNode, span);
+                readingContent.normalize();
+            }
+        });
+
+        // 3. Tổng hợp đáp án từng phần (31-36)
+        function generateSummary(prefix, partLabel, elementId) {
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+            const resultArr = [];
+
+            for (let i = 31; i <= 36; i++) {
+                let ans = formData.get(`${prefix}_q${i}`);
+                if (!ans) ans = '_';
+                resultArr.push(`${i}${ans}`);
+            }
+
+            const resultText = `[${partLabel}] ` + resultArr.join('  ');
+            document.getElementById(elementId).innerText = resultText;
+            return resultText;
+        }
+
+        // 4. Copy đáp án
+        function copyResults(elementId) {
+            const textElement = document.getElementById(elementId);
+            const textToCopy = textElement.innerText;
+
+            if (textToCopy.includes('Chưa chọn')) {
+                alert("Vui lòng bấm nút 'Cập nhật' trước khi copy nhé!");
+                return;
+            }
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('Đã copy đáp án thành công! Bạn dán (Paste) gửi cho giáo viên nhé.');
+            }).catch(() => {
+                alert('Không thể copy tự động, hãy bôi đen dòng kết quả và copy thủ công.');
+            });
+        }
+    </script>
+</body>
+</html>
